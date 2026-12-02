@@ -96,7 +96,7 @@ f.addEventListener('submit',function(e){e.preventDefault();
     'Reference: '+ref,'Full Name: '+v('name'),'Email: '+v('email'),'Country: '+v('country'),'WhatsApp: '+v('whatsapp'),'',
     'Preferred Date: '+v('date'),'Number of Guests: '+v('guests'),'Preferred Experience: '+v('experience'),
     'Preferred Duration: '+(isVip?'To be agreed in consultation':exp.value==='Private Night Experience'?'3 hours':exp.value==='Airport Arrival Support'?'-':v('duration')),
-    'Preferred Area: '+v('area'),'Airport Arrival Support: '+((exp.value==='Airport Arrival Support'||E.airport_addon.checked)?('Yes, '+v('airport')+', flight '+v('flight')+', arrival '+v('arrival')):'No'),'Inspired by: '+v('inspiration'),'Interests: '+(ints.join(', ')||'-'),
+    'Guide Language: '+v('language'),'Preferred Area: '+v('area'),'Airport Arrival Support: '+((exp.value==='Airport Arrival Support'||E.airport_addon.checked)?('Yes, '+v('airport')+', flight '+v('flight')+', arrival '+v('arrival')):'No'),'Inspired by: '+v('inspiration'),'Interests: '+(ints.join(', ')||'-'),
     'Estimated Budget: '+v('budget'),'Dietary Requirements: '+v('diet'),'Special Requests: '+v('requests'),'',
     'I understand this is a request, not a confirmed booking.'].join('\n');
   document.getElementById('txt').textContent=t;
