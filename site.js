@@ -15,6 +15,12 @@ if(path==='/'){
 /* Open a FAQ item from a link like /faq/#delays */
 if(location.hash){var d0=document.getElementById(location.hash.slice(1));if(d0&&d0.tagName==='DETAILS')d0.open=true}
 
+/* One-tap Japanese (machine translation). English stays the main version. */
+(function(){var a=document.querySelector('[data-lang]');if(!a)return;
+ var onProxy=/translate\.goog$/.test(location.hostname);
+ if(onProxy){a.textContent='English';a.setAttribute('lang','en');a.removeAttribute('hreflang');a.href='https://ypjapan.com'+location.pathname;return}
+ a.href='https://ypjapan-com.translate.goog'+location.pathname+'?_x_tr_sl=en&_x_tr_tl=ja&_x_tr_hl=ja';})();
+
 /* Grand Opening Offer on/off (config.js) */
 if(C.showGrandOpeningOffer===false){document.querySelectorAll('[data-promo]').forEach(function(e){e.hidden=true})}
 
