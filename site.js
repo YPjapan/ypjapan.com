@@ -31,7 +31,7 @@ var E=f.elements,exp=E.experience,dur=document.getElementById('durw'),vn=documen
 var COURSES=[].slice.call(E.inspiration.options).map(function(o){return o.value}).filter(Boolean);
 var VIP=/VIP/;
 function syncExp(){
-  var v=exp.value,isVip=VIP.test(v),isNight=v==='Private Night Experience';
+  var v=exp.value,isVip=VIP.test(v),isNight=v==='Private Night Experience'||v==='Airport Arrival Support';
   dur.hidden=isVip||isNight;E.duration.disabled=isVip||isNight;
   vn.hidden=!isVip;
 }
@@ -83,7 +83,7 @@ f.addEventListener('submit',function(e){e.preventDefault();
   var t=['Hello Your Private Japan, I would like to request an experience.','',
     'Reference: '+ref,'Full Name: '+v('name'),'Email: '+v('email'),'Country: '+v('country'),'WhatsApp: '+v('whatsapp'),'',
     'Preferred Date: '+v('date'),'Number of Guests: '+v('guests'),'Preferred Experience: '+v('experience'),
-    'Preferred Duration: '+(isVip?'To be agreed in consultation':exp.value==='Private Night Experience'?'3 hours':v('duration')),
+    'Preferred Duration: '+(isVip?'To be agreed in consultation':exp.value==='Private Night Experience'?'3 hours':exp.value==='Airport Arrival Support'?'-':v('duration')),
     'Preferred Area: '+v('area'),'Inspired by: '+v('inspiration'),'Interests: '+(ints.join(', ')||'-'),
     'Estimated Budget: '+v('budget'),'Dietary Requirements: '+v('diet'),'Special Requests: '+v('requests'),'',
     'I understand this is a request, not a confirmed booking.'].join('\n');
