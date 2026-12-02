@@ -12,6 +12,9 @@ if(path==='/'){
   if(L[location.hash]){location.replace(L[location.hash]);return}
 }
 
+/* Open a FAQ item from a link like /faq/#delays */
+if(location.hash){var d0=document.getElementById(location.hash.slice(1));if(d0&&d0.tagName==='DETAILS')d0.open=true}
+
 /* Grand Opening Offer on/off (config.js) */
 if(C.showGrandOpeningOffer===false){document.querySelectorAll('[data-promo]').forEach(function(e){e.hidden=true})}
 
@@ -34,8 +37,11 @@ function syncExp(){
   var v=exp.value,isVip=VIP.test(v),isNight=v==='Private Night Experience'||v==='Airport Arrival Support';
   dur.hidden=isVip||isNight;E.duration.disabled=isVip||isNight;
   vn.hidden=!isVip;
+  var air=v==='Airport Arrival Support',aa=document.getElementById('addair'),fl=document.getElementById('flight');
+  aa.hidden=air;fl.hidden=!(air||E.airport_addon.checked);
 }
-function syncGuests(){gn.hidden=!(parseInt(E.guests.value,10)>=5)}
+E.airport_addon.addEventListener('change',syncExp);
+function syncGuests(){gn.hidden=!(parseInt(E.guests.value,10)>=7)}
 exp.addEventListener('change',syncExp);E.guests.addEventListener('input',syncGuests);
 /* Prefill from ?experience= */
 var q=new URLSearchParams(location.search).get('experience');
@@ -84,7 +90,7 @@ f.addEventListener('submit',function(e){e.preventDefault();
     'Reference: '+ref,'Full Name: '+v('name'),'Email: '+v('email'),'Country: '+v('country'),'WhatsApp: '+v('whatsapp'),'',
     'Preferred Date: '+v('date'),'Number of Guests: '+v('guests'),'Preferred Experience: '+v('experience'),
     'Preferred Duration: '+(isVip?'To be agreed in consultation':exp.value==='Private Night Experience'?'3 hours':exp.value==='Airport Arrival Support'?'-':v('duration')),
-    'Preferred Area: '+v('area'),'Inspired by: '+v('inspiration'),'Interests: '+(ints.join(', ')||'-'),
+    'Preferred Area: '+v('area'),'Airport Arrival Support: '+((exp.value==='Airport Arrival Support'||E.airport_addon.checked)?('Yes, '+v('airport')+', flight '+v('flight')+', arrival '+v('arrival')):'No'),'Inspired by: '+v('inspiration'),'Interests: '+(ints.join(', ')||'-'),
     'Estimated Budget: '+v('budget'),'Dietary Requirements: '+v('diet'),'Special Requests: '+v('requests'),'',
     'I understand this is a request, not a confirmed booking.'].join('\n');
   document.getElementById('txt').textContent=t;
