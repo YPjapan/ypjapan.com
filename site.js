@@ -38,9 +38,9 @@ if(cur){var n=cur.parentNode;n.scrollLeft=cur.offsetLeft-n.clientWidth/2+cur.off
 var f=document.getElementById('bk');if(!f)return;
 var E=f.elements,exp=E.experience,dur=document.getElementById('durw'),vn=document.getElementById('vipnote'),dt=E.date,gn=document.getElementById('gnote');
 var COURSES=[].slice.call(E.inspiration.options).map(function(o){return o.value}).filter(Boolean);
-var VIP=/VIP/,VIPDUR=['','VIP Day — 4 hours (¥55,000)','VIP Day — 6 hours (¥70,000)','',''];
+var VIP=/VIP/,VIPDUR=[];
 function syncExp(){
-  var v=exp.value,isVip=VIP.test(v),isNight=v==='Private Night Experience'||v==='Airport Arrival Support'||v==='VIP Night';
+  var v=exp.value,isVip=VIP.test(v),isNight=v==='Private Night Experience'||v==='Airport Arrival Support'||isVip;
   dur.hidden=isNight;E.duration.disabled=isNight;
   var vd=v==='VIP Day',o=E.duration.options;
   for(var i=0;i<o.length;i++){if(!o[i].getAttribute('data-l'))o[i].setAttribute('data-l',o[i].text);var vt=VIPDUR[i];o[i].text=vd&&vt?vt:o[i].getAttribute('data-l');var off=vd&&(i===0||i===3);o[i].hidden=off;o[i].disabled=off}
@@ -98,7 +98,7 @@ f.addEventListener('submit',function(e){e.preventDefault();
   var t=['Hello YourPrivate Japan, I would like to request an experience.','',
     'Reference: '+ref,'Full Name: '+v('name'),'Email: '+v('email'),'Country: '+v('country'),'WhatsApp: '+v('whatsapp'),'',
     'Preferred Date: '+v('date'),'Number of Guests: '+v('guests'),'Preferred Experience: '+v('experience'),
-    'Preferred Duration: '+(exp.value==='VIP Night'||exp.value==='Private Night Experience'?'3 hours':exp.value==='Airport Arrival Support'?'-':v('duration')),
+    'Preferred Duration: '+(isVip?'Agreed in consultation':exp.value==='Private Night Experience'?'3 hours':exp.value==='Airport Arrival Support'?'-':v('duration')),
     'Guide Language: '+v('language'),'Preferred Area: '+v('area'),'Airport Arrival Support: '+((exp.value==='Airport Arrival Support'||E.airport_addon.checked)?('Yes, '+v('airport')+', flight '+v('flight')+', arrival '+v('arrival')):'No'),'Inspired by: '+v('inspiration'),'Interests: '+(ints.join(', ')||'-'),
     'Estimated Budget: '+v('budget'),'Dietary Requirements: '+v('diet'),'Special Requests: '+v('requests'),'',
     'I understand this is a request, not a confirmed booking.'].join('\n');
