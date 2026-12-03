@@ -92,7 +92,7 @@ f.addEventListener('submit',function(e){e.preventDefault();
   var ints=[].slice.call(f.querySelectorAll('input[name=interests]:checked')).map(function(i){return i.value});
   var isVip=VIP.test(exp.value);
   var ref='YPJ-'+Date.now().toString(36).toUpperCase().slice(-6);
-  var t=['Hello Your Private Japan, I would like to request an experience.','',
+  var t=['Hello YourPrivate Japan, I would like to request an experience.','',
     'Reference: '+ref,'Full Name: '+v('name'),'Email: '+v('email'),'Country: '+v('country'),'WhatsApp: '+v('whatsapp'),'',
     'Preferred Date: '+v('date'),'Number of Guests: '+v('guests'),'Preferred Experience: '+v('experience'),
     'Preferred Duration: '+(isVip?'To be agreed in consultation':exp.value==='Private Night Experience'?'3 hours':exp.value==='Airport Arrival Support'?'-':v('duration')),
