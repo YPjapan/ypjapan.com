@@ -46,6 +46,7 @@ function syncExp(){
   for(var i=0;i<o.length;i++){if(!o[i].getAttribute('data-l'))o[i].setAttribute('data-l',o[i].text);var vt=VIPDUR[i];o[i].text=vd&&vt?vt:o[i].getAttribute('data-l');var off=vd&&(i===0||i===3);o[i].hidden=off;o[i].disabled=off}
   if(vd&&(E.duration.selectedIndex===0||E.duration.selectedIndex===3))E.duration.selectedIndex=2;
   vn.hidden=!isVip;
+  var mw=document.getElementById('midw');if(mw)mw.hidden=v!=='VIP Midnight - MAYONAKA';
   var air=v==='Airport Arrival Support',aa=document.getElementById('addair'),fl=document.getElementById('flight');
   aa.hidden=air;fl.hidden=!(air||E.airport_addon.checked);
 }
@@ -98,7 +99,7 @@ f.addEventListener('submit',function(e){e.preventDefault();
   var t=['Hello YourPrivate Japan, I would like to request an experience.','',
     'Reference: '+ref,'Full Name: '+v('name'),'Email: '+v('email'),'Country: '+v('country'),'WhatsApp: '+v('whatsapp'),'',
     'Preferred Date: '+v('date'),'Number of Guests: '+v('guests'),'Preferred Experience: '+v('experience'),
-    'Preferred Duration: '+(isVip?'Agreed in consultation':exp.value==='Private Night Experience'?'3 hours':exp.value==='Airport Arrival Support'?'-':v('duration')),
+    'Preferred Duration: '+(exp.value==='VIP Midnight - MAYONAKA'?('Start '+v('mid_start')+', '+v('mid_len')):isVip?'Agreed in consultation':exp.value==='Private Night Experience'?'3 hours':exp.value==='Airport Arrival Support'?'-':v('duration')),
     'Guide Language: '+v('language'),'Preferred Area: '+v('area'),'Airport Arrival Support: '+((exp.value==='Airport Arrival Support'||E.airport_addon.checked)?('Yes, '+v('airport')+', flight '+v('flight')+', arrival '+v('arrival')):'No'),'Inspired by: '+v('inspiration'),'Interests: '+(ints.join(', ')||'-'),
     'Estimated Budget: '+v('budget'),'Dietary Requirements: '+v('diet'),'Special Requests: '+v('requests'),'',
     'I understand this is a request, not a confirmed booking.'].join('\n');
