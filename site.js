@@ -55,7 +55,7 @@ exp.addEventListener('change',syncExp);E.guests.addEventListener('input',syncGue
 /* Prefill from ?experience= */
 var q=new URLSearchParams(location.search).get('experience');
 if(q){
-  var map={'VIP':'VIP Night','KIRAMEKI':'VIP Night','HASHIGO LOCAL':'Private Night Experience'};
+  var map={'VIP':'VIP Night','KIRAMEKI':'VIP Night','MAYONAKA':'VIP Midnight - MAYONAKA','HASHIGO LOCAL':'Private Night Experience'};
   var pick=map[q]||q;
   if(COURSES.indexOf(q)>-1){E.inspiration.value=q;if(!map[q])pick='Private Day Experience'}
   if(q==='VIP')pick='VIP Night';

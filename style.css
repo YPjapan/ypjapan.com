@@ -426,3 +426,5 @@ legend{padding:0 8px;color:var(--gold);font-size:14px;letter-spacing:.06em}
 .vprices li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
 .vprices span{color:var(--muted)}
 .vprices b{font:500 20px "Cormorant Garamond",serif;color:var(--gold)}
+
+body[data-view="mayonaka"] #tour-mayonaka{display:block}
