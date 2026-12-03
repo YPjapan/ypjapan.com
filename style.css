@@ -428,3 +428,14 @@ legend{padding:0 8px;color:var(--gold);font-size:14px;letter-spacing:.06em}
 .vprices b{font:500 20px "Cormorant Garamond",serif;color:var(--gold)}
 
 body[data-view="mayonaka"] #tour-mayonaka{display:block}
+/* Language menu */
+.langm{position:relative;margin-left:auto;flex:none}
+.langm>summary{list-style:none;cursor:pointer;display:block}
+.langm>summary::-webkit-details-marker{display:none}
+.langm>summary::after{content:" \25BE";font-size:11px}
+.langl{position:absolute;right:0;top:calc(100% + 6px);z-index:60;min-width:170px;background:var(--surf,#fff);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.12);padding:6px 0;display:flex;flex-direction:column}
+.langl a{padding:11px 16px;color:var(--text);text-decoration:none;font:400 15px Jost,sans-serif}
+.langl a:hover,.langl a[aria-current]{color:var(--gold)}
+.langl small{padding:6px 16px 8px;color:var(--muted);font-size:11px;border-top:1px solid var(--line);margin-top:4px}
+.langm .lang{margin-left:0}
+.langm+.bkb{margin-left:0}

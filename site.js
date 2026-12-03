@@ -15,11 +15,14 @@ if(path==='/'){
 /* Open a FAQ item from a link like /faq/#delays */
 if(location.hash){var d0=document.getElementById(location.hash.slice(1));if(d0&&d0.tagName==='DETAILS')d0.open=true}
 
-/* One-tap Japanese (machine translation). English stays the main version. */
-(function(){var a=document.querySelector('[data-lang]');if(!a)return;
- var onProxy=/translate\.goog$/.test(location.hostname);
- if(onProxy){a.textContent='English';a.setAttribute('lang','en');a.removeAttribute('hreflang');a.href='https://ypjapan.com'+location.pathname;return}
- a.href='https://ypjapan-com.translate.goog'+location.pathname+'?_x_tr_sl=en&_x_tr_tl=ja&_x_tr_hl=ja';})();
+/* Other languages (machine translation via Google). English stays the main version. */
+(function(){var m=document.querySelector('.langm');if(!m)return;
+ var path=location.pathname,cur=(new URLSearchParams(location.search).get('_x_tr_tl'))||'en';
+ if(!/translate\.goog$/.test(location.hostname))cur='en';
+ m.querySelectorAll('a[data-tl]').forEach(function(a){var tl=a.getAttribute('data-tl');
+  a.href=tl==='en'?'https://ypjapan.com'+path:'https://ypjapan-com.translate.goog'+path+'?_x_tr_sl=en&_x_tr_tl='+tl+'&_x_tr_hl='+tl;
+  if(tl===cur)a.setAttribute('aria-current','true')});
+ document.addEventListener('click',function(e){if(m.open&&!m.contains(e.target))m.open=false});})();
 
 /* Grand Opening Offer on/off (config.js) */
 if(C.showGrandOpeningOffer===false){document.querySelectorAll('[data-promo]').forEach(function(e){e.hidden=true})}
