@@ -38,13 +38,13 @@ if(cur){var n=cur.parentNode;n.scrollLeft=cur.offsetLeft-n.clientWidth/2+cur.off
 var f=document.getElementById('bk');if(!f)return;
 var E=f.elements,exp=E.experience,dur=document.getElementById('durw'),vn=document.getElementById('vipnote'),dt=E.date,gn=document.getElementById('gnote');
 var COURSES=[].slice.call(E.inspiration.options).map(function(o){return o.value}).filter(Boolean);
-var VIP=/VIP/,VIPDUR=['','VIP Day — 4 hours (¥69,800)','VIP Day — 6 hours (¥89,800)','VIP Day — 8 hours (¥109,800)',''];
+var VIP=/VIP/,VIPDUR=['','VIP Day — 4 hours (¥55,000)','VIP Day — 6 hours (¥70,000)','',''];
 function syncExp(){
   var v=exp.value,isVip=VIP.test(v),isNight=v==='Private Night Experience'||v==='Airport Arrival Support'||v==='VIP Night';
   dur.hidden=isNight;E.duration.disabled=isNight;
   var vd=v==='VIP Day',o=E.duration.options;
-  for(var i=0;i<o.length;i++){if(!o[i].getAttribute('data-l'))o[i].setAttribute('data-l',o[i].text);var vt=VIPDUR[i];o[i].text=vd&&vt?vt:o[i].getAttribute('data-l');o[i].hidden=vd&&i===0;o[i].disabled=vd&&i===0}
-  if(vd&&E.duration.selectedIndex===0)E.duration.selectedIndex=2;
+  for(var i=0;i<o.length;i++){if(!o[i].getAttribute('data-l'))o[i].setAttribute('data-l',o[i].text);var vt=VIPDUR[i];o[i].text=vd&&vt?vt:o[i].getAttribute('data-l');var off=vd&&(i===0||i===3);o[i].hidden=off;o[i].disabled=off}
+  if(vd&&(E.duration.selectedIndex===0||E.duration.selectedIndex===3))E.duration.selectedIndex=2;
   vn.hidden=!isVip;
   var air=v==='Airport Arrival Support',aa=document.getElementById('addair'),fl=document.getElementById('flight');
   aa.hidden=air;fl.hidden=!(air||E.airport_addon.checked);
