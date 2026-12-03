@@ -421,3 +421,8 @@ legend{padding:0 8px;color:var(--gold);font-size:14px;letter-spacing:.06em}
 .cmp td.v{background:rgba(184,146,74,.08)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:600px){.cmp{font-size:13px;line-height:1.45}.cmp th,.cmp td{padding:10px 5px}.cmp tbody th{font-size:14.5px;width:27%}.cmp thead th{font-size:10px;letter-spacing:.08em}}
+.vtier .from span{margin:0 0 0 6px}
+.vprices{list-style:none;padding:0;margin:4px 0 20px}
+.vprices li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.vprices span{color:var(--muted)}
+.vprices b{font:500 20px "Cormorant Garamond",serif;color:var(--gold)}

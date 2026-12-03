@@ -38,10 +38,13 @@ if(cur){var n=cur.parentNode;n.scrollLeft=cur.offsetLeft-n.clientWidth/2+cur.off
 var f=document.getElementById('bk');if(!f)return;
 var E=f.elements,exp=E.experience,dur=document.getElementById('durw'),vn=document.getElementById('vipnote'),dt=E.date,gn=document.getElementById('gnote');
 var COURSES=[].slice.call(E.inspiration.options).map(function(o){return o.value}).filter(Boolean);
-var VIP=/VIP/;
+var VIP=/VIP/,VIPDUR=['','VIP Day — 4 hours (¥69,800)','VIP Day — 6 hours (¥89,800)','VIP Day — 8 hours (¥109,800)',''];
 function syncExp(){
-  var v=exp.value,isVip=VIP.test(v),isNight=v==='Private Night Experience'||v==='Airport Arrival Support';
-  dur.hidden=isVip||isNight;E.duration.disabled=isVip||isNight;
+  var v=exp.value,isVip=VIP.test(v),isNight=v==='Private Night Experience'||v==='Airport Arrival Support'||v==='VIP Night';
+  dur.hidden=isNight;E.duration.disabled=isNight;
+  var vd=v==='VIP Day',o=E.duration.options;
+  for(var i=0;i<o.length;i++){if(!o[i].getAttribute('data-l'))o[i].setAttribute('data-l',o[i].text);var vt=VIPDUR[i];o[i].text=vd&&vt?vt:o[i].getAttribute('data-l');o[i].hidden=vd&&i===0;o[i].disabled=vd&&i===0}
+  if(vd&&E.duration.selectedIndex===0)E.duration.selectedIndex=2;
   vn.hidden=!isVip;
   var air=v==='Airport Arrival Support',aa=document.getElementById('addair'),fl=document.getElementById('flight');
   aa.hidden=air;fl.hidden=!(air||E.airport_addon.checked);
@@ -52,10 +55,10 @@ exp.addEventListener('change',syncExp);E.guests.addEventListener('input',syncGue
 /* Prefill from ?experience= */
 var q=new URLSearchParams(location.search).get('experience');
 if(q){
-  var map={'VIP':'Bespoke VIP Experience','KIRAMEKI':'VIP Night','HASHIGO LOCAL':'Private Night Experience'};
+  var map={'VIP':'VIP Night','KIRAMEKI':'VIP Night','HASHIGO LOCAL':'Private Night Experience'};
   var pick=map[q]||q;
   if(COURSES.indexOf(q)>-1){E.inspiration.value=q;if(!map[q])pick='Private Day Experience'}
-  if(q==='VIP')pick='Bespoke VIP Experience';
+  if(q==='VIP')pick='VIP Night';
   [].slice.call(exp.options).forEach(function(o){if(o.value===pick)exp.value=pick});
   if(q==='Street Food Walk'||q==='OTAKATSU'){E.duration.value=E.duration.options[q==='OTAKATSU'?0:0].value}
   if(/KOMOREBI|KODAI/.test(q))E.area.value='Kyoto';
@@ -95,7 +98,7 @@ f.addEventListener('submit',function(e){e.preventDefault();
   var t=['Hello YourPrivate Japan, I would like to request an experience.','',
     'Reference: '+ref,'Full Name: '+v('name'),'Email: '+v('email'),'Country: '+v('country'),'WhatsApp: '+v('whatsapp'),'',
     'Preferred Date: '+v('date'),'Number of Guests: '+v('guests'),'Preferred Experience: '+v('experience'),
-    'Preferred Duration: '+(isVip?'To be agreed in consultation':exp.value==='Private Night Experience'?'3 hours':exp.value==='Airport Arrival Support'?'-':v('duration')),
+    'Preferred Duration: '+(exp.value==='VIP Night'||exp.value==='Private Night Experience'?'3 hours':exp.value==='Airport Arrival Support'?'-':v('duration')),
     'Guide Language: '+v('language'),'Preferred Area: '+v('area'),'Airport Arrival Support: '+((exp.value==='Airport Arrival Support'||E.airport_addon.checked)?('Yes, '+v('airport')+', flight '+v('flight')+', arrival '+v('arrival')):'No'),'Inspired by: '+v('inspiration'),'Interests: '+(ints.join(', ')||'-'),
     'Estimated Budget: '+v('budget'),'Dietary Requirements: '+v('diet'),'Special Requests: '+v('requests'),'',
     'I understand this is a request, not a confirmed booking.'].join('\n');
