@@ -27,6 +27,14 @@ if(location.hash){var d0=document.getElementById(location.hash.slice(1));if(d0&&
 /* Grand Opening Offer on/off (config.js) */
 if(C.showGrandOpeningOffer===false){document.querySelectorAll('[data-promo]').forEach(function(e){e.hidden=true})}
 
+
+/* Partner referral links: ypjapan.com/?ref=code is remembered for 30 days and added to the booking request */
+var REF=(function(){var k='ypj_ref',now=Date.now(),q=(new URLSearchParams(location.search).get('ref')||'').toLowerCase().trim();
+ try{if(/^[a-z0-9-]{2,40}$/.test(q)){localStorage.setItem(k,JSON.stringify({r:q,t:now}))}
+  var o=JSON.parse(localStorage.getItem(k)||'null');if(o&&now-o.t<2592e6)return o.r;if(o)localStorage.removeItem(k)}
+ catch(x){if(/^[a-z0-9-]{2,40}$/.test(q))return q}return ''})();
+var REFN=REF?((C.referrers||{})[REF]||REF):'';
+
 /* Scroll reveal */
 var els=document.querySelectorAll('section .w > *, .gal figure, .cgrid > *, .tiers > *, .three > div');
 els.forEach(function(el){el.classList.add('rv')});
@@ -39,6 +47,7 @@ if(cur){var n=cur.parentNode;n.scrollLeft=cur.offsetLeft-n.clientWidth/2+cur.off
 
 /* ===== Booking request form ===== */
 var f=document.getElementById('bk');if(!f)return;
+if(REF){var rw=document.getElementById('refw');if(rw){rw.hidden=false;document.getElementById('refn').textContent=REFN}}
 var E=f.elements,exp=E.experience,dur=document.getElementById('durw'),vn=document.getElementById('vipnote'),dt=E.date,gn=document.getElementById('gnote');
 var COURSES=[].slice.call(E.inspiration.options).map(function(o){return o.value}).filter(Boolean);
 var VIP=/VIP/,VIPDUR=[];
@@ -100,12 +109,13 @@ f.addEventListener('submit',function(e){e.preventDefault();
   var isVip=VIP.test(exp.value);
   var ref='YPJ-'+Date.now().toString(36).toUpperCase().slice(-6);
   var t=['Hello YourPrivate Japan, I would like to request an experience.','',
-    'Reference: '+ref,'Full Name: '+v('name'),'Email: '+v('email'),'Country: '+v('country'),'WhatsApp: '+v('whatsapp'),'',
+    'Reference: '+ref,
+    ].concat(REF?['Referred by: '+REFN+' ('+REF+')','Recommended by: '+v('concierge')]:[]).concat(['Full Name: '+v('name'),'Email: '+v('email'),'Country: '+v('country'),'WhatsApp: '+v('whatsapp'),'',
     'Preferred Date: '+v('date'),'Number of Guests: '+v('guests'),'Preferred Experience: '+v('experience'),
     'Preferred Duration: '+(exp.value==='VIP Midnight - MAYONAKA'?('Start '+v('mid_start')+', '+v('mid_len')):isVip?'Agreed in consultation':exp.value==='Private Night Experience'?'3 hours':exp.value==='Airport Arrival Support'?'-':v('duration')),
     'Guide Language: '+v('language'),'Preferred Area: '+v('area'),'Airport Arrival Support: '+((exp.value==='Airport Arrival Support'||E.airport_addon.checked)?('Yes, '+v('airport')+', flight '+v('flight')+', arrival '+v('arrival')):'No'),'Inspired by: '+v('inspiration'),'Interests: '+(ints.join(', ')||'-'),
     'Estimated Budget: '+v('budget'),'Dietary Requirements: '+v('diet'),'Special Requests: '+v('requests'),'',
-    'I understand this is a request, not a confirmed booking.'].join('\n');
+    'I understand this is a request, not a confirmed booking.']).join('\n');
   document.getElementById('txt').textContent=t;
   var o=document.getElementById('out');o.style.display='block';o.scrollIntoView({behavior:'smooth',block:'start'});
 });
