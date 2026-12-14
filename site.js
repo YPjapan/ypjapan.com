@@ -8,7 +8,7 @@ if(path==='/'){
   if(q0){location.replace('/contact/?experience='+encodeURIComponent(q0.replace(/\s*\(.*$/,'').replace(/^KIRAMEKI.*/,'KIRAMEKI')));return}
   var H={'#book':'/contact/','#tours':'/curated-itineraries/','#night':'/private-experiences/#night','#vip':'/vip/','#vipnight':'/vip/','#faq':'/faq/','#policy':'/pricing/#cancellation','#guide':'/guides/','#payment':'/pricing/','#explain':'/curated-itineraries/','#compare':'/vip/','#airport':'/faq/','#choose':'/private-experiences/'};
   if(H[location.hash]){location.replace(H[location.hash]);return}
-  var L={"#/osaka-highlights":"/meguri/","#/konjaku":"/konjaku/","#/hashigo-local":"/hashigo-local/","#/otakatsu":"/otakatsu/","#/kirameki":"/kirameki/"};
+  var L={"#/osaka-highlights":"/meguri/","#/konjaku":"/konjaku/","#/hashigo-local":"/hashigo-local/","#/otakatsu":"/otakatsu/","#/kirameki":"/vip/"};
   if(L[location.hash]){location.replace(L[location.hash]);return}
 }
 
