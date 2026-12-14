@@ -70,7 +70,7 @@ if(q){
   if(COURSES.indexOf(q)>-1){E.inspiration.value=q;if(!map[q])pick='Private Day Experience'}
   if(q==='VIP')pick='VIP Night';
   [].slice.call(exp.options).forEach(function(o){if(o.value===pick)exp.value=pick});
-  if(q==='Street Food Walk'||q==='OTAKATSU'){E.duration.value=E.duration.options[q==='OTAKATSU'?0:0].value}
+  if(q==='OTAKATSU'){E.duration.value=E.duration.options[q==='OTAKATSU'?0:0].value}
   if(/KOMOREBI|KODAI/.test(q))E.area.value='Kyoto';
 }
 syncExp();syncGuests();
