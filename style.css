@@ -439,3 +439,8 @@ body[data-view="mayonaka"] #tour-mayonaka{display:block}
 .langl small{padding:6px 16px 8px;color:var(--muted);font-size:11px;border-top:1px solid var(--line);margin-top:4px}
 .langm .lang{margin-left:0}
 .langm+.bkb{margin-left:0}
+
+.gal.g4.more{margin-top:10px}
+.vd.v3{grid-template-columns:repeat(3,1fr)}.vd.v3 figure{aspect-ratio:4/5}
+@media(max-width:720px){.vd.v3{grid-template-columns:1fr}.vd.v3 figure,.vd.v3 figure:last-child{aspect-ratio:4/3}}
+@media(max-width:720px){.gal.g4.more{grid-template-columns:1fr 1fr}.gal.g4.more img{height:240px}.gal.g4.more figcaption{font-size:16px;padding:28px 10px 8px}}
