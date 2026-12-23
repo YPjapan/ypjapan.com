@@ -58,10 +58,16 @@ function syncExp(){
   for(var i=0;i<o.length;i++){if(!o[i].getAttribute('data-l'))o[i].setAttribute('data-l',o[i].text);var vt=VIPDUR[i];o[i].text=vd&&vt?vt:o[i].getAttribute('data-l');var off=vd&&(i===0||i===3);o[i].hidden=off;o[i].disabled=off}
   if(vd&&(E.duration.selectedIndex===0||E.duration.selectedIndex===3))E.duration.selectedIndex=2;
   vn.hidden=!isVip;
+  var nw=document.getElementById('nightw');if(nw)nw.hidden=v!=='Private Night Experience';
   var mw=document.getElementById('midw');if(mw)mw.hidden=v!=='VIP Midnight - MAYONAKA';
 }
 function syncGuests(){gn.hidden=!(parseInt(E.guests.value,10)>=7)}
-exp.addEventListener('change',syncExp);E.guests.addEventListener('input',syncGuests);
+exp.addEventListener('change',syncExp);
+/* Choosing a night itinerary by hand also switches to the matching night plan */
+E.inspiration.addEventListener('change',function(){
+  var n={'HASHIGO LOCAL':'Private Night Experience','MAYONAKA':'VIP Midnight - MAYONAKA'}[this.value];
+  if(n&&/^(|Private Day Experience|Not sure yet)$/.test(exp.value)){exp.value=n;syncExp()}});
+E.guests.addEventListener('input',syncGuests);
 /* Prefill from ?experience= */
 var q=new URLSearchParams(location.search).get('experience');
 if(q){
@@ -109,7 +115,7 @@ f.addEventListener('submit',function(e){e.preventDefault();
     'Reference: '+ref,
     ].concat(REF?['Referred by: '+REFN+' ('+REF+')','Recommended by: '+v('concierge')]:[]).concat(['Full Name: '+v('name'),'Email: '+v('email'),'Country: '+v('country'),'WhatsApp: '+v('whatsapp'),'',
     'Preferred Date: '+v('date'),'Number of Guests: '+v('guests'),'Preferred Experience: '+v('experience'),
-    'Preferred Duration: '+(exp.value==='VIP Midnight - MAYONAKA'?('Start '+v('mid_start')+', '+v('mid_len')):isVip?'Agreed in consultation':exp.value==='Private Night Experience'?'3 hours':v('duration')),
+    'Preferred Duration: '+(exp.value==='VIP Midnight - MAYONAKA'?('Start '+v('mid_start')+', '+v('mid_len')):isVip?'Agreed in consultation':exp.value==='Private Night Experience'?'3 hours (¥39,800 per group)':v('duration')),
     'Guide Language: '+v('language'),'Preferred Area: '+v('area'),'Inspired by: '+v('inspiration'),'Interests: '+(ints.join(', ')||'-'),
     'Estimated Budget: '+v('budget'),'Dietary Requirements: '+v('diet'),'Special Requests: '+v('requests'),'',
     'I understand this is a request, not a confirmed booking.']).join('\n');
